@@ -8,7 +8,7 @@
 ![Status](https://img.shields.io/badge/status-active-success?style=for-the-badge)
 ![License](https://img.shields.io/badge/license-MIT-blue?style=for-the-badge)
 
-**Author:** Aamod Kumar · [GitHub](https://github.com/Aamod007) · [LinkedIn](https://linkedin.com/in/aamod-kumar)
+**Author:** Aamod Kumar · [GitHub](https://github.com/Aamodx6) · [LinkedIn](https://linkedin.com/in/aamod-kumar)
 **Duration:** 5 Weeks (self-directed, structured learning sprint)
 **Domain:** Cloud Engineering · Data Engineering · DevOps
 
@@ -62,7 +62,7 @@ Rather than treating ADF as a UI-only drag-and-drop tool, this project treats it
 | Duration | 5 Weeks |
 | Cloud Provider | Microsoft Azure |
 | Primary Service | Azure Data Factory (ADF) |
-| CI/CD Platform | Azure DevOps (YAML Pipelines) |
+| CI/CD Platform | Azure DevOps (YAML Pipelines) — [`aamodcicd/Adf_CICD`](https://dev.azure.com/aamodcicd/Adf_CICD) |
 | Version Control | Git (Azure Repos) |
 
 ---
@@ -498,6 +498,19 @@ Detailed day-by-day and technical-decision logs for each week of the project are
 | Week 3 | Linked services, dynamic pipeline design, parameterization | [`logs/WEEK3.md`](logs/WEEK3.md) |
 | Week 4 | Triggers, manual publish, ARM templates, CI automation | [`logs/WEEK4.md`](logs/WEEK4.md) |
 | Week 5 | CD pipeline, QA/Prod deployment, approval gates, wrap-up | [`logs/WEEK5.md`](logs/WEEK5.md) |
+
+---
+
+## Dataset Schema & Dynamic Source Config
+
+Both source datasets are hosted in this repository and referenced dynamically via [`params.json`](params.json) (`sourceUrl` and `sinkFile` keys):
+
+| File | Columns (Header) |
+| --- | --- |
+| `bookings.csv` | `booking_id, passenger_id, flight_id, airport_id, amount, booking_date` |
+| `passengers.csv` | `passenger_id, name, gender, nationality` |
+
+> When adding new datasets to this repo, keep column naming in `snake_case`, include a header row, and add a matching `{ "sourceUrl", "sinkFile" }` entry to `params.json`.
 
 ---
 
